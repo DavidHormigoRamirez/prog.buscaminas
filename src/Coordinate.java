@@ -6,9 +6,23 @@ public class Coordinate {
         this.column = column;
     }
 
+    public int getColumn() {
+        return column;
+    }
+
+    public int getRow() {
+        return row;
+    }
+
     @Override
     public String toString() {
         return "(" + this.row + "," + this.column + ")";
 
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        Coordinate coordinate = (Coordinate) obj;
+        return coordinate.getRow() == this.row && coordinate.getColumn() == this.getColumn();
     }
 }

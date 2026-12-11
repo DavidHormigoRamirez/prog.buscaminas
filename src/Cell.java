@@ -11,7 +11,7 @@ public class Cell {
             "\033[1;38;5;16;48;5;250m",
             "\033[1;38;5;242;48;5;250m"
     };
-    public static final String REVEALED = "\033[48;5;250m \033[0m";
+    public static final String REVEALED = "\033[48;5;250m   \033[0m";
 
     private boolean revealed;
     private boolean flagged;
@@ -20,12 +20,12 @@ public class Cell {
     public String toString() {
         if (!revealed) {
             if (flagged)
-                return "F";
+                return "\033[48;5;250m F \033[0m";
             else {
-                return " ";
+                return REVEALED;
             }
         }
-        return REVEALED + " " + RESET;
+        return REVEALED;
     }
 
     public void reveal() {

@@ -1,16 +1,35 @@
 public class CoordinateQueue {
 
     private Coordinate[] queue;
-    private int head;
-    private int tail;
 
     public CoordinateQueue(int maxSize) {
         this.queue = new Coordinate[maxSize];
-        this.head = 0;
-        this.tail = 0;
+    
+    }
+
+    public boolean isNotEmpty() {
+        return !isEmpty();
+    }
+
+    public boolean isEmpty() {
+        return queue[0] == null;
+    }
+
+    private boolean alreadyQueued(Coordinate coordinate) {
+
+        boolean isQueued = false;
+        for (Coordinate c : queue) {
+            if (c != null && c.equals(coordinate)) {
+                isQueued = true;
+            }
+        }
+        return isQueued;
     }
 
     public void enqueue(Coordinate coordinate) {
+
+        if (alreadyQueued(coordinate))
+            return;
 
         int index = 0;
         while (index < queue.length && queue[index] != null) {
@@ -24,20 +43,20 @@ public class CoordinateQueue {
     }
 
     public Coordinate dequeue() {
-        Coordinate coordinate ;
-        if (queue[0] == null)
-            throw new RuntimeException("Queue is empty");
-        coordinate = queue[0];
-        int index = 1;
-        while (index < queue.length) {
-            // Movemos a la izquierda
-            queue[index-1] = queue[index];
-            index++;
+        Coordinate coordinate = null;
+        if (queue[0] != null) {
+            
+            coordinate = queue[0];
+        
+            int index = 1;
+            while (index < queue.length) {
+                // Movemos a la izquierda
+                queue[index-1] = queue[index];
+                index++;
+            }
+            queue[queue.length-1] = null;
         }
         return coordinate;
-
-
-
     }
 
     @Override

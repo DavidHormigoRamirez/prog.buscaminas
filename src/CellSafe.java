@@ -9,17 +9,30 @@ public class CellSafe extends Cell {
         this.mines = mines;
     }
 
-    @Override
-    public String toString() {
-        if (super.isRevealed()) {
-            return Cell.COLORS[this.mines-1] + this.mines + Cell.RESET;
-        }
-        else{
-            return super.toString();
-        }
+    public CellSafe() {
+        this(0);
     }
 
     public void add() {
         this.mines++;
+    }
+
+    public int getMines() {
+        return mines;
+    }
+
+    @Override
+    public String toString() {
+        if (super.isRevealed()) {
+            if (mines >= 1) {
+                return Cell.COLORS[this.mines-1] + " " + this.mines + " " + Cell.RESET;
+            }
+            else {
+                return Cell.REVEALED;
+            }
+        }
+        else{
+            return super.toString();
+        }
     }
 }
